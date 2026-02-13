@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarem ❤️</title>
+  <meta name="theme-color" content="#ff4d7d"/>
+
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#1b0f1f;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --pink:#ff4d7d;
+      --pink2:#ff9bb5;
+      --shadow: 0 25px 80px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(255,77,125,.22), transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, rgba(255,155,181,.16), transparent 55%),
+        radial-gradient(1000px 700px at 50% 100%, rgba(255,77,125,.12), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      opacity:.9;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-80px;
+      font-size:18px;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,.35));
+      animation: floatUp linear infinite;
+      opacity:.75;
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0 }
+      10%{opacity:.7}
+      100%{ transform: translateY(-120vh) translateX(var(--dx)) rotate(var(--rot)); opacity:0 }
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 18px 60px;
+      position:relative;
+      z-index:1;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:8px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .badge b{letter-spacing:.3px}
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      opacity:.9;
+    }
+
+    .btns{
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    button{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.07);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition:.2s transform, .2s background, .2s border;
+      backdrop-filter: blur(10px);
+      user-select:none;
+    }
+    button:hover{ transform: translateY(-1px); background: rgba(255,255,255,.11); }
+    button.primary{
+      border-color: rgba(255,77,125,.55);
+      background: linear-gradient(135deg, rgba(255,77,125,.35), rgba(255,155,181,.18));
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .btns{ justify-content:flex-start; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card-inner{ padding:22px; }
+    .glow{
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 200px at 10% 0%, rgba(255,77,125,.18), transparent 60%);
+      pointer-events:none;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin:0 0 14px;
+      font-size: 15px;
+    }
+
+    .type{
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 12px 0 0;
+      min-height: 120px;
+      color: rgba(255,255,255,.88);
+    }
+
+    .pillrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.15);
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+    }
+    .pill span{ color: var(--pink2); font-weight:700; }
+
+    .photo{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .frame{
+      border-radius: 22px;
+      border:1px solid var(--stroke);
+      overflow:hidden;
+      position:relative;
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .imgwrap{
+  position:relative;
+  width:100%;
+  aspect-ratio: 4 / 3;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,.25);
+}
+
+    .imgwrap img{
+  width:85%;
+  height:auto;
+  max-height:90%;
+  object-fit:contain;
+  display:block;
+  border-radius:18px;
+  filter: contrast(1.03) saturate(1.08);
+}
+
+    .imgwrap::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(600px 300px at 10% 10%, rgba(255,77,125,.22), transparent 60%),
+        linear-gradient(to top, rgba(0,0,0,.35), transparent 55%);
+      pointer-events:none;
+    }
+
+    .caption{
+      padding:14px 14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      background: rgba(255,255,255,.05);
+      border-top:1px solid var(--stroke);
+      color:rgba(255,255,255,.85);
+      font-size: 13px;
+    }
+    .miniBtn{
+      padding:9px 12px;
+      font-size: 13px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .small{
+      padding:16px 16px 18px;
+      border-radius: 22px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+    }
+    .small h3{
+      margin:0 0 6px;
+      font-size: 15px;
+      letter-spacing:.2px;
+    }
+    .small p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .modal{
+      position: fixed; inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      padding:18px;
+      z-index:50;
+    }
+    .modal.show{ display:grid; }
+    .modalCard{
+      width:min(680px, 96vw);
+      border-radius: 26px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(20,10,20,.78);
+      box-shadow: 0 30px 120px rgba(0,0,0,.7);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .modalTop b{letter-spacing:.2px}
+    .modalBody{
+      padding:18px;
+      color: rgba(255,255,255,.9);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .close{
+      border-radius: 999px;
+      padding:9px 12px;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+    .spark{
+      color: var(--pink2);
+      font-weight: 800;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="badge">
+        <span aria-hidden="true">💘</span>
+        <div>
+          <b>Bizim için uzak mesafe sadece haritada var.</b>
+          <div class="tiny">Bu daha başlangıç</div>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="primary" id="btnSurpriz">Aç bakalım</button>
+        <button id="btnDegistir" class="miniBtn">Fotoğraf Değiştir</button>
+        <button id="btnKalp">Annyeonghaseyooo</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <!-- Left -->
+      <div class="card">
+        <div class="glow"></div>
+        <div class="card-inner">
+          <h1>Güzelim, <span class="spark" id="name">❤️</span></h1>
+          <p class="subtitle" id="dateLine">Bugün sana küçük ama kalpten bir şey hazırladım.</p>
+
+          <div class="type" id="type"></div>
+
+          <div class="pillrow">
+            <div class="pill">İçimi ısıtan: <span>Gülüşün</span></div>
+            <div class="pill">Sare: <span>Coca Cola</span></div>
+            <div class="pill">Mustafa: <span>Arigato</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="photo">
+        <div class="frame">
+          <div class="imgwrap">
+            <img id="photo" src="foto1.jpg" alt="Bizim fotoğrafımız">
+          </div>
+          <div class="caption">
+            <div id="capText">Her şeyin başladığı yer </div>
+            <div class="tiny">Butona basınca diğer fotoğraf gelecek</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="small">
+            <h3>💌 Not</h3>
+            <p id="note">Benim güzel sevgilim seninle her şey daha güzel</p>
+          </div>
+          <div class="small">
+            <h3>✨ Dişçi Hanım</h3>
+            <p>Mustafa şef</p>
+          </div>
+          <div class="small">
+            <h3>🌙 Clash Royale Ustası</h3>
+            <p>GÖNLÜMÜN SULTANI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Sevgililer günümüz kutlu olsun <span class="spark">SAREM</span> İki Gözüm. 🖤
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <div class="modalTop">
+        <b>Yavrum...</b>
+        <button class="close" id="btnKapat">Kapat</button>
+      </div>
+      <div class="modalBody" id="modalText"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== KİŞİSELLEŞTİR ======
+    const sevgiliAdi = "Sarem";  // buraya ismini yaz
+    const kisaNot = "İyi ki varsın. Seninle her şey daha güzel.";
+    const yazilar = [
+      "Ansızın bir mesaj kaderini değiştirir",
+      "Nostaljiyi bilmek bize mandalinayı verebilir",
+      "Sen benimsin bende senin. Nefes alırken.",
+      "Ben Ay'la doğarken Nurum sen Güneş'le doğ"
+    ];
+
+    // Fotoğraflar (DOSYA ADLARI BİREBİR AYNI OLMALI)
+    const photos = [
+      { src: "foto1.jpg", cap: "Her şeyin başladığı yer ❤️" },
+      { src: "foto2.png", cap: "Yin ve yang 💕" }
+    ];
+    let photoIndex = 0;
+
+    // ====== ELEMENTLER ======
+    const nameEl = document.getElementById("name");
+    const noteEl = document.getElementById("note");
+    const typeEl = document.getElementById("type");
+    const dateLine = document.getElementById("dateLine");
+
+    const imgEl = document.getElementById("photo");
+    const capEl = document.getElementById("capText");
+
+    const btnDegistir = document.getElementById("btnDegistir");
+    const btnKalp = document.getElementById("btnKalp");
+    const btnSurpriz = document.getElementById("btnSurpriz");
+
+    const modal = document.getElementById("modal");
+    const modalText = document.getElementById("modalText");
+    const btnKapat = document.getElementById("btnKapat");
+
+    // ====== HEADER AYARLARI ======
+    nameEl.textContent = sevgiliAdi;
+
+    dateLine.textContent = "14.02.26 • Sare SEÇKİN";
+
+
+    // ====== TYPEWRITER ======
+    let line = 0, char = 0;
+    function typeLoop(){
+      const current = yazilar[line];
+      typeEl.textContent = current.slice(0, char);
+      char++;
+      if(char <= current.length){
+        setTimeout(typeLoop, 26);
+      } else {
+        setTimeout(()=>{
+          line = (line + 1) % yazilar.length;
+          char = 0;
+          typeEl.textContent = "";
+          setTimeout(typeLoop, 250);
+        }, 1200);
+      }
+    }
+    typeLoop();
+
+    // ====== HEARTS ======
+    const hearts = document.getElementById("hearts");
+    function spawnHearts(count=18){
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "heart";
+        s.textContent = Math.random() > 0.5 ? "❤️" : "💗";
+        const left = Math.random()*100;
+        const dur = 5 + Math.random()*6;
+        const size = 14 + Math.random()*18;
+        const dx = (Math.random()*140 - 70).toFixed(0) + "px";
+        const rot = (Math.random()*180 - 90).toFixed(0) + "deg";
+        s.style.left = left + "vw";
+        s.style.animationDuration = dur + "s";
+        s.style.fontSize = size + "px";
+        s.style.setProperty("--dx", dx);
+        s.style.setProperty("--rot", rot);
+        s.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+        hearts.appendChild(s);
+        setTimeout(()=>s.remove(), dur*1000);
+      }
+    }
+    setTimeout(()=>spawnHearts(14), 350);
+
+    // ====== FOTOĞRAF DEĞİŞTİR (GARANTİ) ======
+    function setPhoto(i){
+      photoIndex = i;
+
+      // Cache kırmak için ?v=
+      const srcWithBust = photos[photoIndex].src + "?v=" + Date.now();
+      imgEl.onerror = () => alert("Fotoğraf yüklenemedi: " + photos[photoIndex].src +
+        "\nDosya adı/uzantısı birebir aynı mı? (foto2.png gibi)");
+      imgEl.onload = () => { capEl.textContent = photos[photoIndex].cap; };
+      imgEl.src = srcWithBust;
+    }
+
+    btnDegistir.addEventListener("click", () => {
+      const next = (photoIndex + 1) % photos.length;
+      setPhoto(next);
+      spawnHearts(10);
+    });
+
+    // ====== SÜRPRİZ MODAL ======
+    const surprizMesaj = `
+      <p><b>${sevgiliAdi}</b>,</p>
+      <p>İyi günde kötü günde, Hastalıkta sağlıkta beraberiz. </p>
+      <p>Şunu bil: <b>Ben senin her anında her kararında yanındayım İnşallah her zaman seninleyim.</b></p>
+      <p>Birlikte geçirdiğimiz her anı seviyorum… ve daha nicelerini istiyorum.</p>
+      <p style="margin-top:14px;"><b>Sevgililer günümüz kutlu olsun güzelim</b> 💘<br>— Mustafa</p>
+    `;
+
+    btnSurpriz.addEventListener("click", () => {
+      modalText.innerHTML = surprizMesaj;
+      modal.classList.add("show");
+      spawnHearts(26);
+    });
+
+    btnKapat.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if(e.target === modal) modal.classList.remove("show"); });
+
+    btnKalp.addEventListener("click", () => spawnHearts(34));
+
+    // İlk foto + caption garanti
+    capEl.textContent = photos[0].cap;
+  </script>
+</body>
+</html>
